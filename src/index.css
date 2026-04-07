@@ -1,0 +1,109 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-slate-950 text-white;
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+  }
+}
+
+@layer components {
+  .glass {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .glass-strong {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+  }
+
+  .glass-card {
+    @apply glass rounded-2xl shadow-glass;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .glass-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 24px 80px -12px rgba(0,0,0,0.5);
+  }
+
+  .date-cell-base {
+    @apply relative flex items-center justify-center rounded-xl text-sm font-medium cursor-pointer select-none transition-all duration-200;
+    aspect-ratio: 1;
+    min-height: 40px;
+  }
+
+  .date-cell-default {
+    @apply date-cell-base text-slate-300 hover:bg-white/10 hover:text-white hover:scale-110;
+  }
+
+  .date-cell-range {
+    @apply date-cell-base bg-indigo-500/20 text-indigo-200;
+    border-radius: 0;
+  }
+
+  .date-cell-start {
+    @apply date-cell-base bg-gradient-to-br from-indigo-500 to-purple-500 text-white font-bold shadow-lg;
+    border-radius: 12px 0 0 12px;
+  }
+
+  .date-cell-end {
+    @apply date-cell-base bg-gradient-to-br from-purple-500 to-pink-500 text-white font-bold shadow-lg;
+    border-radius: 0 12px 12px 0;
+  }
+
+  .date-cell-single {
+    @apply date-cell-base bg-gradient-to-br from-indigo-500 to-purple-500 text-white font-bold shadow-lg scale-110;
+  }
+
+  .date-cell-today {
+    @apply ring-2 ring-indigo-400 ring-offset-1 ring-offset-transparent;
+  }
+
+  .date-cell-weekend {
+    @apply text-pink-300;
+  }
+
+  .date-cell-other-month {
+    @apply text-slate-600;
+  }
+
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400 bg-clip-text text-transparent;
+  }
+
+  .bg-grid {
+    background-image: linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+}
